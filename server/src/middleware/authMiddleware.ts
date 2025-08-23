@@ -4,7 +4,7 @@ import { Request, Response, NextFunction } from 'express';
 const JWT_SECRET = process.env.JWT_SECRET!;
 
 export const authMiddleware = (req: Request, res: Response, next: NextFunction) => {
-  const token = req.headers.authorization?.split(" ")[1];
+  const token = req.cookies.AuthToken;
   if (!token) return res.sendStatus(401);
 
   try {
